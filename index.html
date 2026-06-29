@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elysian — Premium Business Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --cream:#FBF8F4;--warm-white:#FFFDF9;--card:#FFFFFF;
+  --text:#3D3029;--text-light:#6B5D52;--muted:#9B8E82;
+  --primary:#8B7355;--primary-light:#A68E6E;--primary-dark:#6B5840;
+  --accent:#D4A574;--accent-light:#E8C9A0;--accent-glow:#F0DCC0;
+  --peach:#F5E6D8;--lavender:#E8E0F0;--mint:#D8EDE5;--sky:#D5E5F0;
+  --rose:#F0D8DC;--shadow:0 4px 24px rgba(61,48,41,0.08);
+  --shadow-lg:0 12px 48px rgba(61,48,41,0.12);
+  --shadow-xl:0 24px 64px rgba(61,48,41,0.16);
+  --radius:20px;--radius-lg:28px;--radius-xl:40px;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;line-height:1.7}
+h1,h2,h3,h4,h5{font-family:'Playfair Display',serif;line-height:1.2;color:var(--text)}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* NAVBAR */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:16px 0;transition:all .4s ease}
+.navbar.scrolled{background:rgba(251,248,244,0.92);backdrop-filter:blur(20px);box-shadow:0 2px 20px rgba(61,48,41,0.06)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto;padding:0 24px}
+.logo{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:700;color:var(--primary-dark);letter-spacing:-0.02em}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:36px;align-items:center}
+.nav-links a{font-size:.9rem;font-weight:500;color:var(--text-light);transition:color .3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--accent);border-radius:2px;transition:width .3s}
+.nav-links a:hover{color:var(--primary)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{background:var(--primary);color:#fff!important;padding:10px 28px;border-radius:50px;font-size:.88rem;font-weight:600;transition:all .3s;box-shadow:0 4px 16px rgba(139,115,85,0.3)}
+.nav-cta::after{display:none!important}
+.nav-cta:hover{background:var(--primary-dark);transform:translateY(-2px);box-shadow:0 6px 24px rgba(139,115,85,0.4);color:#fff!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;z-index:1001}
+.hamburger span{width:24px;height:2px;background:var(--text);border-radius:2px;transition:all .3s}
+.hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+.mobile-menu{position:fixed;inset:0;background:rgba(251,248,244,0.98);backdrop-filter:blur(20px);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;opacity:0;pointer-events:none;transition:opacity .4s}
+.mobile-menu.open{opacity:1;pointer-events:all}
+.mobile-menu a{font-size:1.5rem;font-family:'Playfair Display',serif;color:var(--text);font-weight:500;transition:color .3s}
+.mobile-menu a:hover{color:var(--primary)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:120px 0 80px}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg .blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.6;animation:blobFloat 8s ease-in-out infinite}
+.hero-bg .blob-1{width:600px;height:600px;background:var(--peach);top:-100px;right:-100px;animation-delay:0s}
+.hero-bg .blob-2{width:500px;height:500px;background:var(--lavender);bottom:-150px;left:-100px;animation-delay:-3s}
+.hero-bg .blob-3{width:350px;height:350px;background:var(--mint);top:40%;left:50%;animation-delay:-5s}
+@keyframes blobFloat{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-30px) scale(1.05)}66%{transform:translate(-20px,20px) scale(.95)}}
+.hero-content{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--warm-white);border:1px solid var(--accent-glow);padding:8px 20px;border-radius:50px;font-size:.82rem;font-weight:500;color:var(--primary);margin-bottom:24px;box-shadow:0 2px 12px rgba(212,165,116,0.15)}
+.hero-badge i{color:var(--accent);font-size:.7rem}
+.hero h1{font-size:clamp(2.5rem,5vw,4rem);font-weight:700;margin-bottom:24px;letter-spacing:-0.02em}
+.hero h1 .highlight{color:var(--accent);position:relative}
+.hero p{font-size:1.1rem;color:var(--text-light);margin-bottom:40px;max-width:480px;line-height:1.8}
+.hero-buttons{display:flex;gap:16px;flex-wrap:wrap}
+.btn-primary{background:var(--primary);color:#fff;padding:14px 36px;border-radius:50px;font-size:.95rem;font-weight:600;border:none;cursor:pointer;transition:all .3s;display:inline-flex;align-items:center;gap:10px;box-shadow:0 6px 24px rgba(139,115,85,0.3);font-family:'DM Sans',sans-serif}
+.btn-primary:hover{background:var(--primary-dark);transform:translateY(-3px);box-shadow:0 10px 32px rgba(139,115,85,0.4)}
+.btn-secondary{background:transparent;color:var(--text);padding:14px 36px;border-radius:50px;font-size:.95rem;font-weight:600;border:2px solid var(--accent-glow);cursor:pointer;transition:all .3s;display:inline-flex;align-items:center;gap:10px;font-family:'DM Sans',sans-serif}
+.btn-secondary:hover{border-color:var(--accent);background:var(--peach);transform:translateY(-3px)}
+.hero-visual{position:relative;display:flex;align-items:center;justify-content:center}
+.hero-card-main{width:100%;max-width:460px;border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow-xl);position:relative;z-index:2}
+.hero-card-main img{width:100%;height:380px;object-fit:cover}
+.hero-card-main .card-overlay{position:absolute;bottom:0;left:0;right:0;padding:24px;background:linear-gradient(transparent,rgba(61,48,41,0.7));color:#fff}
+.hero-card-main .card-overlay h4{color:#fff;font-size:1.1rem;margin-bottom:4px}
+.hero-card-main .card-overlay p{color:rgba(255,255,255,0.8);font-size:.85rem;margin:0}
+.float-card{position:absolute;background:var(--warm-white);border-radius:var(--radius);padding:16px 20px;box-shadow:var(--shadow-lg);z-index:3;animation:floatCard 4s ease-in-out infinite}
+.float-card-1{top:20px;right:-20px;animation-delay:0s}
+.float-card-2{bottom:40px;left:-30px;animation-delay:-2s}
+@keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.float-card .fc-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1rem;margin-bottom:8px}
+.float-card .fc-value{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--text)}
+.float-card .fc-label{font-size:.75rem;color:var(--muted);font-weight:500}
+.hero-stats{display:flex;gap:40px;margin-top:48px}
+.hero-stat h3{font-size:1.8rem;color:var(--primary)}
+.hero-stat p{font-size:.82rem;color:var(--muted);font-weight:500;margin-top:2px}
+
+/* WAVE DIVIDER */
+.wave-divider{width:100%;overflow:hidden;line-height:0;position:relative;z-index:2;margin-top:-1px}
+.wave-divider svg{width:100%;height:auto;display:block}
+.wave-flip{transform:scaleY(-1)}
+
+/* SECTION COMMONS */
+section{padding:100px 0;position:relative}
+.section-label{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:0.15em;color:var(--accent);margin-bottom:16px}
+.section-label i{font-size:.65rem}
+.section-title{font-size:clamp(2rem,4vw,3rem);font-weight:700;margin-bottom:16px;letter-spacing:-0.02em}
+.section-desc{font-size:1.05rem;color:var(--text-light);max-width:560px;line-height:1.8}
+.text-center{text-align:center}
+.text-center .section-desc{margin:0 auto}
+
+/* SERVICES */
+.services{background:var(--warm-white)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px}
+.service-card{background:var(--card);border-radius:var(--radius-lg);padding:40px 32px;box-shadow:var(--shadow);border:1px solid rgba(212,165,116,0.1);transition:all .4s ease;position:relative;overflow:hidden}
+.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent-light));border-radius:4px 4px 0 0;transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
+.service-card:hover::before{transform:scaleX(1)}
+.service-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-xl)}
+.service-icon{width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:24px;transition:transform .3s}
+.service-card:hover .service-icon{transform:scale(1.1) rotate(-5deg)}
+.si-1{background:var(--peach);color:var(--primary)}
+.si-2{background:var(--lavender);color:#7B68AE}
+.si-3{background:var(--mint);color:#4A9B7F}
+.si-4{background:var(--sky);color:#4A7FB5}
+.si-5{background:var(--rose);color:#B56A7A}
+.si-6{background:#F5ECD8;color:var(--primary-dark)}
+.service-card h3{font-size:1.25rem;margin-bottom:12px;font-weight:600}
+.service-card p{color:var(--text-light);font-size:.92rem;line-height:1.7}
+.service-card .learn-more{display:inline-flex;align-items:center;gap:6px;color:var(--primary);font-weight:600;font-size:.88rem;margin-top:20px;transition:gap .3s}
+.service-card:hover .learn-more{gap:12px}
+
+/* PORTFOLIO */
+.portfolio{background:var(--cream)}
+.portfolio-filter{display:flex;gap:12px;justify-content:center;margin-top:40px;margin-bottom:40px;flex-wrap:wrap}
+.filter-btn{padding:10px 24px;border-radius:50px;border:1.5px solid var(--accent-glow);background:transparent;color:var(--text-light);font-size:.88rem;font-weight:500;cursor:pointer;transition:all .3s;font-family:'DM Sans',sans-serif}
+.filter-btn.active,.filter-btn:hover{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 4px 16px rgba(139,115,85,0.25)}
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.portfolio-item{border-radius:var(--radius-lg);overflow:hidden;position:relative;cursor:pointer;group:true}
+.portfolio-item img{width:100%;height:300px;object-fit:cover;transition:transform .6s ease}
+.portfolio-item:hover img{transform:scale(1.08)}
+.portfolio-overlay{position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(61,48,41,0.85));display:flex;flex-direction:column;justify-content:flex-end;padding:28px;opacity:0;transition:opacity .4s}
+.portfolio-item:hover .portfolio-overlay{opacity:1}
+.portfolio-overlay h4{color:#fff;font-size:1.15rem;margin-bottom:4px}
+.portfolio-overlay p{color:rgba(255,255,255,0.75);font-size:.85rem}
+.portfolio-overlay .po-link{position:absolute;top:20px;right:20px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,0.2);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;color:#fff;font-size:.9rem;transition:all .3s;transform:translateY(-10px);opacity:0}
+.portfolio-item:hover .po-link{transform:translateY(0);opacity:1}
+.portfolio-overlay .po-link:hover{background:var(--accent)}
+.portfolio-item:nth-child(2){grid-row:span 2}
+.portfolio-item:nth-child(2) img{height:100%;min-height:624px}
+
+/* TEAM / ABOUT */
+.about{background:var(--warm-white)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:48px}
+.about-images{position:relative;height:500px}
+.about-img-main{width:70%;height:100%;border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow-xl);position:relative;z-index:2}
+.about-img-main img{width:100%;height:100%;object-fit:cover}
+.about-img-secondary{position:absolute;bottom:-30px;right:0;width:50%;height:60%;border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow-lg);z-index:3;border:6px solid var(--warm-white)}
+.about-img-secondary img{width:100%;height:100%;object-fit:cover}
+.about-experience{position:absolute;top:20px;left:0;background:var(--primary);color:#fff;padding:20px 24px;border-radius:var(--radius);z-index:4;box-shadow:0 8px 32px rgba(139,115,85,0.4)}
+.about-experience h3{font-size:2rem;color:#fff;margin-bottom:2px}
+.about-experience p{font-size:.8rem;opacity:.85}
+.about-text h2{margin-bottom:20px}
+.about-text .section-desc{margin-bottom:28px}
+.about-features{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:32px}
+.about-feature{display:flex;align-items:center;gap:10px;font-size:.9rem;font-weight:500;color:var(--text)}
+.about-feature i{color:var(--accent);font-size:.75rem;width:28px;height:28px;border-radius:50%;background:var(--peach);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.team-section{margin-top:80px}
+.team-section .section-title,.team-section .section-desc{margin-bottom:0}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px}
+.team-card{background:var(--card);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);transition:all .4s;text-align:center}
+.team-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-xl)}
+.team-card-img{width:100%;height:280px;overflow:hidden;position:relative}
+.team-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.team-card:hover .team-card-img img{transform:scale(1.05)}
+.team-card-img .social-links{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:8px;opacity:0;transition:all .4s;transform:translateX(-50%) translateY(10px)}
+.team-card:hover .social-links{opacity:1;transform:translateX(-50%) translateY(0)}
+.social-links a{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.9);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:.8rem;transition:all .3s}
+.social-links a:hover{background:var(--primary);color:#fff}
+.team-card-info{padding:20px 16px 24px}
+.team-card-info h4{font-size:1.05rem;margin-bottom:4px}
+.team-card-info p{font-size:.82rem;color:var(--muted);font-weight:500}
+
+/* TESTIMONIALS */
+.testimonials{background:var(--cream);overflow:hidden}
+.testimonials-track{display:flex;gap:28px;margin-top:56px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:8px 0 24px}
+.testimonials-track::-webkit-scrollbar{display:none}
+.testimonial-card{min-width:380px;max-width:380px;scroll-snap-align:start;background:var(--card);border-radius:var(--radius-lg);padding:36px;box-shadow:var(--shadow);position:relative;flex-shrink:0}
+.testimonial-card::before{content:'\201C';font-family:'Playfair Display',serif;font-size:5rem;color:var(--accent-glow);position:absolute;top:10px;left:24px;line-height:1}
+.testimonial-stars{display:flex;gap:4px;margin-bottom:16px;color:var(--accent);font-size:.85rem}
+.testimonial-card p{color:var(--text-light);font-size:.95rem;line-height:1.8;margin-bottom:24px;position:relative;z-index:1}
+.testimonial-author{display:flex;align-items:center;gap:14px}
+.testimonial-author img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--accent-glow)}
+.testimonial-author h5{font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:600}
+.testimonial-author span{font-size:.8rem;color:var(--muted)}
+
+/* FAQ */
+.faq{background:var(--warm-white)}
+.faq-list{max-width:760px;margin:48px auto 0;display:flex;flex-direction:column;gap:16px}
+.faq-item{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid rgba(212,165,116,0.08);overflow:hidden;transition:box-shadow .3s}
+.faq-item.active{box-shadow:0 8px 32px rgba(139,115,85,0.12)}
+.faq-question{display:flex;align-items:center;justify-content:space-between;padding:22px 28px;cursor:pointer;font-weight:600;font-size:1rem;transition:color .3s;user-select:none}
+.faq-question:hover{color:var(--primary)}
+.faq-question i{font-size:.75rem;color:var(--accent);transition:transform .3s}
+.faq-item.active .faq-question i{transform:rotate(180deg)}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s ease}
+.faq-item.active .faq-answer{max-height:300px}
+.faq-answer p{padding:0 28px 22px;color:var(--text-light);font-size:.93rem;line-height:1.8}
+
+/* CONTACT */
+.contact{background:var(--cream)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;margin-top:48px;align-items:start}
+.contact-info{display:flex;flex-direction:column;gap:28px}
+.contact-info-card{display:flex;gap:16px;align-items:flex-start}
+.contact-info-icon{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.cii-1{background:var(--peach);color:var(--primary)}
+.cii-2{background:var(--mint);color:#4A9B7F}
+.cii-3{background:var(--lavender);color:#7B68AE}
+.contact-info-card h4{font-size:1rem;margin-bottom:4px;font-family:'DM Sans',sans-serif;font-weight:600}
+.contact-info-card p{font-size:.88rem;color:var(--text-light);line-height:1.6}
+.contact-video{border-radius:var(--radius-lg);overflow:hidden;margin-top:20px;box-shadow:var(--shadow)}
+.contact-video video{width:100%;height:200px;object-fit:cover;display:block}
+.contact-form{background:var(--card);border-radius:var(--radius-xl);padding:40px;box-shadow:var(--shadow-lg)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{margin-bottom:20px;position:relative}
+.form-group label{display:block;font-size:.82rem;font-weight:600;color:var(--text);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.05em}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:14px 18px;border:1.5px solid rgba(155,142,130,0.25);border-radius:14px;font-size:.92rem;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--warm-white);transition:all .3s;outline:none}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(212,165,116,0.15)}
+.form-group textarea{resize:vertical;min-height:120px}
+.form-submit{width:100%;padding:16px;background:var(--primary);color:#fff;border:none;border-radius:14px;font-size:1rem;font-weight:600;cursor:pointer;transition:all .3s;font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 6px 24px rgba(139,115,85,0.3)}
+.form-submit:hover{background:var(--primary-dark);transform:translateY(-2px);box-shadow:0 10px 32px rgba(139,115,85,0.4)}
+
+/* FOOTER */
+.footer{background:var(--text);color:rgba(255,255,255,0.7);padding:80px 0 0}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.footer-brand .logo{color:#fff;font-size:1.6rem;margin-bottom:16px;display:inline-block}
+.footer-brand p{font-size:.9rem;line-height:1.8;max-width:300px;margin-bottom:24px}
+.footer-social{display:flex;gap:12px}
+.footer-social a{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.6);font-size:.9rem;transition:all .3s}
+.footer-social a:hover{background:var(--accent);color:#fff;transform:translateY(-3px)}
+.footer h4{color:#fff;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:20px}
+.footer-links{display:flex;flex-direction:column;gap:12px}
+.footer-links a{font-size:.9rem;transition:all .3s;display:inline-flex;align-items:center;gap:6px}
+.footer-links a:hover{color:var(--accent);transform:translateX(4px)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.08);padding:24px 0;display:flex;align-items:center;justify-content:space-between;font-size:.82rem}
+.footer-bottom a{color:var(--accent);transition:color .3s}
+.footer-bottom a:hover{color:var(--accent-light)}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.16,1,.3,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
+.reveal-delay-5{transition-delay:.5s}
+
+/* TOAST */
+.toast{position:fixed;bottom:30px;right:30px;background:var(--primary);color:#fff;padding:16px 28px;border-radius:14px;font-size:.9rem;font-weight:500;box-shadow:var(--shadow-xl);z-index:9999;transform:translateY(100px);opacity:0;transition:all .4s ease;display:flex;align-items:center;gap:10px}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* BACK TO TOP */
+.back-to-top{position:fixed;bottom:30px;left:30px;width:48px;height:48px;border-radius:50%;background:var(--primary);color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;box-shadow:0 4px 20px rgba(139,115,85,0.4);z-index:999;opacity:0;transform:translateY(20px);transition:all .3s}
+.back-to-top.visible{opacity:1;transform:translateY(0)}
+.back-to-top:hover{background:var(--primary-dark);transform:translateY(-3px)}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .hero-content{grid-template-columns:1fr;text-align:center}
+  .hero p{margin:0 auto 40px}
+  .hero-buttons{justify-content:center}
+  .hero-stats{justify-content:center}
+  .hero-visual{margin-top:40px}
+  .float-card-1{right:0}
+  .float-card-2{left:0}
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .portfolio-grid{grid-template-columns:repeat(2,1fr)}
+  .portfolio-item:nth-child(2){grid-row:span 1}
+  .portfolio-item:nth-child(2) img{height:300px;min-height:auto}
+  .about-grid{grid-template-columns:1fr}
+  .about-images{height:400px}
+  .team-grid{grid-template-columns:repeat(2,1fr)}
+  .contact-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  section{padding:70px 0}
+  .services-grid{grid-template-columns:1fr}
+  .portfolio-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:1fr 1fr}
+  .team-card-img{height:220px}
+  .testimonial-card{min-width:300px;max-width:300px}
+  .about-features{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;gap:12px;text-align:center}
+  .hero-stats{flex-direction:column;gap:20px}
+}
+@media(max-width:480px){
+  .team-grid{grid-template-columns:1fr;max-width:320px;margin-left:auto;margin-right:auto}
+  .hero-card-main img{height:280px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="logo">Elysian<span>.</span></a>
+    <div class="nav-links">
+      <a href="#hero">Home</a>
+      <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#about">About</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#contact" class="nav-cta">Get in Touch</a>
+    </div>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#hero" onclick="toggleMenu()">Home</a>
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#portfolio" onclick="toggleMenu()">Portfolio</a>
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#testimonials" onclick="toggleMenu()">Reviews</a>
+  <a href="#faq" onclick="toggleMenu()">FAQ</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <div class="container">
+    <div class="hero-content">
+      <div>
+        <div class="hero-badge reveal"><i class="fas fa-circle"></i> Award-Winning Agency 2024</div>
+        <h1 class="reveal reveal-delay-1">We Craft <span class="highlight">Digital Experiences</span> That Inspire</h1>
+        <p class="reveal reveal-delay-2">Elysian transforms your vision into stunning digital realities. We blend strategy, design, and technology to build brands that resonate and grow.</p>
+        <div class="hero-buttons reveal reveal-delay-3">
+          <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})"><i class="fas fa-rocket"></i> Start a Project</button>
+          <button class="btn-secondary" onclick="document.getElementById('portfolio').scrollIntoView({behavior:'smooth'})"><i class="fas fa-play"></i> View Our Work</button>
+        </div>
+        <div class="hero-stats reveal reveal-delay-4">
+          <div class="hero-stat"><h3>250+</h3><p>Projects Delivered</p></div>
+          <div class="hero-stat"><h3>98%</h3><p>Client Satisfaction</p></div>
+          <div class="hero-stat"><h3>12+</h3><p>Years of Excellence</p></div>
+        </div>
+      </div>
+      <div class="hero-visual reveal reveal-delay-2">
+        <div class="hero-card-main">
+          <img src="https://picsum.photos/seed/elysian-hero/600/450.jpg" alt="Creative workspace">
+          <div class="card-overlay">
+            <h4>Latest Project Launch</h4>
+            <p>Brand identity for Lumière Studios</p>
+          </div>
+        </div>
+        <div class="float-card float-card-1">
+          <div class="fc-icon" style="background:var(--mint);color:#4A9B7F"><i class="fas fa-chart-line"></i></div>
+          <div class="fc-value">+340%</div>
+          <div class="fc-label">Revenue Growth</div>
+        </div>
+        <div class="float-card float-card-2">
+          <div class="fc-icon" style="background:var(--peach);color:var(--primary)"><i class="fas fa-star"></i></div>
+          <div class="fc-value">4.9/5</div>
+          <div class="fc-label">Client Rating</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE -->
+<div class="wave-divider">
+  <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,60 C360,120 720,0 1080,60 C1260,90 1380,80 1440,60 L1440,120 L0,120 Z" fill="var(--warm-white)"/>
+  </svg>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-label reveal"><i class="fas fa-circle"></i> What We Do</div>
+      <h2 class="section-title reveal reveal-delay-1">Services Tailored to Your Growth</h2>
+      <p class="section-desc reveal reveal-delay-2">From concept to execution, we deliver end-to-end solutions that elevate your brand and drive measurable results.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon si-1"><i class="fas fa-palette"></i></div>
+        <h3>Brand Identity</h3>
+        <p>Crafting distinctive visual identities that capture your brand's essence and create lasting impressions in your market.</p>
+        <span class="learn-more">Learn More <i class="fas fa-arrow-right"></i></span>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-icon si-2"><i class="fas fa-code"></i></div>
+        <h3>Web Development</h3>
+        <p>Building fast, responsive, and scalable websites with cutting-edge technology that deliver exceptional user experiences.</p>
+        <span class="learn-more">Learn More <i class="fas fa-arrow-right"></i></span>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-icon si-3"><i class="fas fa-bullhorn"></i></div>
+        <h3>Digital Marketing</h3>
+        <p>Data-driven marketing strategies that amplify your reach, engage audiences, and convert visitors into loyal customers.</p>
+        <span class="learn-more">Learn More <i class="fas fa-arrow-right"></i></span>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-icon si-4"><i class="fas fa-mobile-alt"></i></div>
+        <h3>App Design</h3>
+        <p>Intuitive mobile applications designed with user-centric approaches that delight users and drive engagement.</p>
+        <span class="learn-more">Learn More <i class="fas fa-arrow-right"></i></span>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-icon si-5"><i class="fas fa-camera"></i></div>
+        <h3>Content Creation</h3>
+        <p>Compelling visual and written content that tells your story, builds trust, and establishes thought leadership.</p>
+        <span class="learn-more">Learn More <i class="fas fa-arrow-right"></i></span>
+      </div>
+      <div class="service-card reveal reveal-delay-3">
+        <div class="service-icon si-6"><i class="fas fa-lightbulb"></i></div>
+        <h3>Strategy Consulting</h3>
+        <p>Expert guidance to align your digital initiatives with business goals for sustainable growth and competitive advantage.</p>
+        <span class="learn-more">Learn More <i class="fas fa-arrow-right"></i></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE -->
+<div class="wave-divider wave-flip">
+  <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,60 C240,0 480,120 720,60 C960,0 1200,120 1440,60 L1440,120 L0,120 Z" fill="var(--cream)"/>
+  </svg>
+</div>
+
+<!-- PORTFOLIO -->
+<section class="portfolio" id="portfolio">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-label reveal"><i class="fas fa-circle"></i> Our Portfolio</div>
+      <h2 class="section-title reveal reveal-delay-1">Featured Creative Works</h2>
+      <p class="section-desc reveal reveal-delay-2">A curated selection of projects that showcase our passion for design excellence and strategic thinking.</p>
+    </div>
+    <div class="portfolio-filter reveal reveal-delay-3">
+      <button class="filter-btn active" onclick="filterPortfolio(this,'all')">All Projects</button>
+      <button class="filter-btn" onclick="filterPortfolio(this,'branding')">Branding</button>
+      <button class="filter-btn" onclick="filterPortfolio(this,'web')">Web Design</button>
+      <button class="filter-btn" onclick="filterPortfolio(this,'marketing')">Marketing</button>
+    </div>
+    <div class="portfolio-grid" id="portfolioGrid">
+      <div class="portfolio-item reveal" data-category="branding">
+        <img src="https://picsum.photos/seed/portfolio-brand1/600/400.jpg" alt="Lumière Branding">
+        <div class="portfolio-overlay">
+          <a href="#" class="po-link"><i class="fas fa-arrow-up-right-from-square"></i></a>
+          <h4>Lumière Studios</h4>
+          <p>Brand Identity & Visual System</p>
+        </div>
+      </div>
+      <div class="portfolio-item reveal reveal-delay-1" data-category="web">
+        <img src="https://picsum.photos/seed/portfolio-web1/600/800.jpg" alt="Horizon Platform">
+        <div class="portfolio-overlay">
+          <a href="#" class="po-link"><i class="fas fa-arrow-up-right-from-square"></i></a>
+          <h4>Horizon Platform</h4>
+          <p>Full-Stack Web Application</p>
+        </div>
+      </div>
+      <div class="portfolio-item reveal reveal-delay-2" data-category="marketing">
+        <img src="https://picsum.photos/seed/portfolio-mkt1/600/400.jpg" alt="Bloom Campaign">
+        <div class="portfolio-overlay">
+          <a href="#" class="po-link"><i class="fas fa-arrow-up-right-from-square"></i></a>
+          <h4>Bloom Campaign</h4>
+          <p>Digital Marketing Strategy</p>
+        </div>
+      </div>
+      <div class="portfolio-item reveal" data-category="branding">
+        <img src="https://picsum.photos/seed/portfolio-brand2/600/400.jpg" alt="Aurelia Rebrand">
+        <div class="portfolio-overlay">
+          <a href="#" class="po-link"><i class="fas fa-arrow-up-right-from-square"></i></a>
+          <h4>Aurelia Rebrand</h4>
+          <p>Complete Brand Overhaul</p>
+        </div>
+      </div>
+      <div class="portfolio-item reveal reveal-delay-1" data-category="web">
+        <img src="https://picsum.photos/seed/portfolio-web2/600/400.jpg" alt="Zenith Dashboard">
+        <div class="portfolio-overlay">
+          <a href="#" class="po-link"><i class="fas fa-arrow-up-right-from-square"></i></a>
+          <h4>Zenith Dashboard</h4>
+          <p>Analytics UI/UX Design</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE -->
+<div class="wave-divider">
+  <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,40 C180,100 360,0 540,60 C720,120 900,20 1080,80 C1260,120 1380,40 1440,60 L1440,120 L0,120 Z" fill="var(--warm-white)"/>
+  </svg>
+</div>
+
+<!-- ABOUT & TEAM -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-images reveal">
+        <div class="about-img-main">
+          <img src="https://picsum.photos/seed/about-main-office/800/900.jpg" alt="Our Office">
+        </div>
+        <div class="about-img-secondary">
+          <img src="https://picsum.photos/seed/about-team-meet/600/500.jpg" alt="Team Meeting">
+        </div>
+        <div class="about-experience">
+          <h3>12+</h3>
+          <p>Years of Excellence</p>
+        </div>
+      </div>
+      <div class="about-text">
+        <div class="section-label reveal"><i class="fas fa-circle"></i> About Us</div>
+        <h2 class="section-title reveal reveal-delay-1">A Team That Cares About Your Success</h2>
+        <p class="section-desc reveal reveal-delay-2">Founded in 2012, Elysian has grown from a small design studio into a full-service digital agency. We believe great design isn't just about aesthetics — it's about solving real problems and creating meaningful connections.</p>
+        <div class="about-features reveal reveal-delay-3">
+          <div class="about-feature"><i class="fas fa-check"></i> Human-Centered Design</div>
+          <div class="about-feature"><i class="fas fa-check"></i> Agile Methodology</div>
+          <div class="about-feature"><i class="fas fa-check"></i> Data-Driven Decisions</div>
+          <div class="about-feature"><i class="fas fa-check"></i> Transparent Process</div>
+        </div>
+        <button class="btn-primary reveal reveal-delay-4" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})"><i class="fas fa-handshake"></i> Work With Us</button>
+      </div>
+    </div>
+
+    <div class="team-section">
+      <div class="text-center">
+        <div class="section-label reveal"><i class="fas fa-circle"></i> The Team</div>
+        <h2 class="section-title reveal reveal-delay-1">Meet the Minds Behind Elysian</h2>
+        <p class="section-desc reveal reveal-delay-2">Talented individuals united by a shared passion for creating extraordinary digital experiences.</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-card reveal">
+          <div class="team-card-img">
+            <img src="https://picsum.photos/seed/team-person-alex/500/560.jpg" alt="Alexander Reed">
+            <div class="social-links">
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-dribbble"></i></a>
+            </div>
+          </div>
+          <div class="team-card-info">
+            <h4>Alexander Reed</h4>
+            <p>Founder & Creative Director</p>
+          </div>
+        </div>
+        <div class="team-card reveal reveal-delay-1">
+          <div class="team-card-img">
+            <img src="https://picsum.photos/seed/team-person-sophia/500/560.jpg" alt="Sophia Chen">
+            <div class="social-links">
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-behance"></i></a>
+            </div>
+          </div>
+          <div class="team-card-info">
+            <h4>Sophia Chen</h4>
+            <p>Lead UI/UX Designer</p>
+          </div>
+        </div>
+        <div class="team-card reveal reveal-delay-2">
+          <div class="team-card-img">
+            <img src="https://picsum.photos/seed/team-person-marcus/500/560.jpg" alt="Marcus Williams">
+            <div class="social-links">
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-github"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+          <div class="team-card-info">
+            <h4>Marcus Williams</h4>
+            <p>Head of Development</p>
+          </div>
+        </div>
+        <div class="team-card reveal reveal-delay-3">
+          <div class="team-card-img">
+            <img src="https://picsum.photos/seed/team-person-elena/500/560.jpg" alt="Elena Vasquez">
+            <div class="social-links">
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+          <div class="team-card-info">
+            <h4>Elena Vasquez</h4>
+            <p>Marketing Strategist</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE -->
+<div class="wave-divider wave-flip">
+  <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,80 C360,20 720,100 1080,40 C1260,10 1380,50 1440,80 L1440,120 L0,120 Z" fill="var(--cream)"/>
+  </svg>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-label reveal"><i class="fas fa-circle"></i> Testimonials</div>
+      <h2 class="section-title reveal reveal-delay-1">What Our Clients Say</h2>
+      <p class="section-desc reveal reveal-delay-2">Don't just take our word for it — hear from the brands we've helped transform and grow.</p>
+    </div>
+    <div class="testimonials-track reveal reveal-delay-3" id="testimonialTrack">
+      <div class="testimonial-card">
+        <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p>Elysian completely transformed our brand. Their attention to detail and strategic approach exceeded every expectation. Our revenue grew 280% in the first year alone.</p>
+        <div class="testimonial-author">
+          <img src="https://picsum.photos/seed/client-james/100/100.jpg" alt="James Mitchell">
+          <div><h5>James Mitchell</h5><span>CEO, Lumière Studios</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p>Working with the Elysian team felt like having an in-house creative department. They understood our vision from day one and delivered a website that our users absolutely love.</p>
+        <div class="testimonial-author">
+          <img src="https://picsum.photos/seed/client-sarah/100/100.jpg" alt="Sarah Thompson">
+          <div><h5>Sarah Thompson</h5><span>CMO, Horizon Tech</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+        <p>The marketing strategy Elysian developed for us was a game-changer. Our social media engagement tripled and we saw a 150% increase in qualified leads within six months.</p>
+        <div class="testimonial-author">
+          <img src="https://picsum.photos/seed/client-david/100/100.jpg" alt="David Park">
+          <div><h5>David Park</h5><span>Founder, Bloom Naturals</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p>Exceptional craftsmanship and genuine care for our project. Elysian didn't just design our app — they reimagined our entire user experience. The results speak for themselves.</p>
+        <div class="testimonial-author">
+          <img src="https://picsum.photos/seed/client-rachel/100/100.jpg" alt="Rachel Adams">
+          <div><h5>Rachel Adams</h5><span>Product Lead, Zenith</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p>From branding to web development, Elysian handled everything with professionalism and creativity. They're our go-to partner for all things digital. Truly world-class work.</p>
+        <div class="testimonial-author">
+          <img src="https://picsum.photos/seed/client-michael/100/100.jpg" alt="Michael Torres">
+          <div><h5>Michael Torres</h5><span>Director, Aurelia Group</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE -->
+<div class="wave-divider">
+  <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,50 C480,110 960,0 1440,70 L1440,120 L0,120 Z" fill="var(--warm-white)"/>
+  </svg>
+</div>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-label reveal"><i class="fas fa-circle"></i> FAQ</div>
+      <h2 class="section-title reveal reveal-delay-1">Frequently Asked Questions</h2>
+      <p class="section-desc reveal reveal-delay-2">Everything you need to know about working with us. Can't find what you're looking for? Reach out directly.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item active reveal">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>What is your typical project timeline?</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>Most projects range from 4 to 12 weeks depending on scope and complexity. A simple branding package might take 4-6 weeks, while a full web application could take 8-12 weeks. We provide a detailed timeline during our discovery phase so you always know what to expect.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal reveal-delay-1">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>How much does a project typically cost?</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>Our projects start at $5,000 for smaller engagements and can go up to $50,000+ for comprehensive digital transformations. We tailor every proposal to your specific needs and budget. We believe in transparent pricing — no hidden fees, no surprises.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal reveal-delay-2">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Do you offer ongoing support after launch?</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>Absolutely. We offer flexible retainer packages for ongoing support, maintenance, and optimization. Most clients continue working with us on a monthly basis to iterate, improve, and scale their digital presence after the initial launch.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal reveal-delay-3">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>What industries do you specialize in?</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>We've worked across diverse industries including technology, luxury goods, healthcare, finance, hospitality, and e-commerce. Our human-centered design approach adapts to any industry, and we love the unique challenges each sector brings.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal reveal-delay-4">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>How do you handle revisions and feedback?</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>Every project includes structured revision rounds at key milestones. We use collaborative tools like Figma for real-time feedback, conduct regular check-in calls, and ensure your vision is fully realized before moving forward. Client satisfaction is our top priority.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal reveal-delay-5">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Can you work with our existing brand guidelines?</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>Of course! We're experienced in working within existing brand frameworks while pushing creative boundaries. Whether you need strict adherence to guidelines or a thoughtful evolution of your brand, we adapt our process to fit your needs.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE -->
+<div class="wave-divider wave-flip">
+  <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,70 C240,10 480,110 720,50 C960,0 1200,90 1440,40 L1440,120 L0,120 Z" fill="var(--cream)"/>
+  </svg>
+</div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-label reveal"><i class="fas fa-circle"></i> Contact Us</div>
+      <h2 class="section-title reveal reveal-delay-1">Let's Create Something Beautiful</h2>
+      <p class="section-desc reveal reveal-delay-2">Ready to elevate your brand? We'd love to hear about your project and explore how we can bring your vision to life.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-info-card reveal">
+          <div class="contact-info-icon cii-1"><i class="fas fa-map-marker-alt"></i></div>
+          <div>
+            <h4>Visit Our Studio</h4>
+            <p>42 Blossom Lane, Suite 300<br>San Francisco, CA 94102</p>
+          </div>
+        </div>
+        <div class="contact-info-card reveal reveal-delay-1">
+          <div class="contact-info-icon cii-2"><i class="fas fa-envelope"></i></div>
+          <div>
+            <h4>Email Us</h4>
+            <p>hello@elysian.studio<br>careers@elysian.studio</p>
+          </div>
+        </div>
+        <div class="contact-info-card reveal reveal-delay-2">
+          <div class="contact-info-icon cii-3"><i class="fas fa-phone"></i></div>
+          <div>
+            <h4>Call Us</h4>
+            <p>+1 (415) 555-0142<br>Mon – Fri, 9am – 6pm PST</p>
+          </div>
+        </div>
+        <div class="contact-video reveal reveal-delay-3">
+          <video autoplay muted loop playsinline poster="https://picsum.photos/seed/contact-video-poster/800/400.jpg">
+            <source src="https://videos.pexels.com/video-files/3129671/3129671-uhd_2560_1440_30fps.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </div>
+      <form class="contact-form reveal reveal-delay-2" id="contactForm" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" placeholder="John" required>
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" placeholder="Doe" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="john@company.com" required>
+        </div>
+        <div class="form-group">
+          <label for="service">Service Interested In</label>
+          <select id="service" required>
+            <option value="" disabled selected>Select a service</option>
+            <option value="branding">Brand Identity</option>
+            <option value="web">Web Development</option>
+            <option value="marketing">Digital Marketing</option>
+            <option value="app">App Design</option>
+            <option value="content">Content Creation</option>
+            <option value="strategy">Strategy Consulting</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="budget">Estimated Budget</label>
+          <select id="budget">
+            <option value="" disabled selected>Select a range</option>
+            <option value="5k-10k">$5,000 – $10,000</option>
+            <option value="10k-25k">$10,000 – $25,000</option>
+            <option value="25k-50k">$25,000 – $50,000</option>
+            <option value="50k+">$50,000+</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Project Details</label>
+          <textarea id="message" placeholder="Tell us about your project, goals, and timeline..." required></textarea>
+        </div>
+        <button type="submit" class="form-submit"><i class="fas fa-paper-plane"></i> Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">Elysian<span>.</span></a>
+        <p>Crafting premium digital experiences that inspire, engage, and deliver measurable results for forward-thinking brands.</p>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-dribbble"></i></a>
+          <a href="#"><i class="fab fa-behance"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <div class="footer-links">
+          <a href="#">Brand Identity</a>
+          <a href="#">Web Development</a>
+          <a href="#">Digital Marketing</a>
+          <a href="#">App Design</a>
+          <a href="#">Content Creation</a>
+        </div>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <div class="footer-links">
+          <a href="#about">About Us</a>
+          <a href="#portfolio">Portfolio</a>
+          <a href="#testimonials">Testimonials</a>
+          <a href="#">Careers</a>
+          <a href="#">Blog</a>
+        </div>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <div class="footer-links">
+          <a href="#contact">Contact Us</a>
+          <a href="#faq">FAQ</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2024 Elysian Studio. All rights reserved.</span>
+      <span>Designed with <a href="#">♥</a> in San Francisco</span>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i> <span id="toastMsg">Message sent successfully!</span></div>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<script>
+// MOBILE MENU
+function toggleMenu(){
+  document.getElementById('hamburger').classList.toggle('active');
+  document.getElementById('mobileMenu').classList.toggle('open');
+  document.body.style.overflow = document.getElementById('mobileMenu').classList.contains('open') ? 'hidden' : '';
+}
+
+// NAVBAR SCROLL
+const navbar = document.getElementById('navbar');
+const backToTop = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+  backToTop.classList.toggle('visible', window.scrollY > 600);
+});
+
+// SCROLL REVEAL
+const revealElements = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+revealElements.forEach(el => revealObserver.observe(el));
+
+// PORTFOLIO FILTER
+function filterPortfolio(btn, category){
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.portfolio-item').forEach(item => {
+    if(category === 'all' || item.dataset.category === category){
+      item.style.display = '';
+      item.style.opacity = '0';
+      item.style.transform = 'scale(0.95)';
+      requestAnimationFrame(() => {
+        item.style.transition = 'all .4s ease';
+        item.style.opacity = '1';
+        item.style.transform = 'scale(1)';
+      });
+    } else {
+      item.style.opacity = '0';
+      item.style.transform = 'scale(0.95)';
+      setTimeout(() => { item.style.display = 'none'; }, 400);
+    }
+  });
+}
+
+// FAQ ACCORDION
+function toggleFaq(el){
+  const item = el.parentElement;
+  const isActive = item.classList.contains('active');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+  if(!isActive) item.classList.add('active');
+}
+
+// CONTACT FORM
+function handleSubmit(e){
+  e.preventDefault();
+  const toast = document.getElementById('toast');
+  const msg = document.getElementById('toastMsg');
+  msg.textContent = 'Thank you! Your message has been sent successfully. We\'ll get back to you within 24 hours.';
+  toast.classList.add('show');
+  e.target.reset();
+  setTimeout(() => toast.classList.remove('show'), 4500);
+}
+
+// TESTIMONIAL AUTO-SCROLL
+const track = document.getElementById('testimonialTrack');
+let scrollDir = 1;
+let autoScrollInterval;
+function startAutoScroll(){
+  autoScrollInterval = setInterval(() => {
+    if(!track) return;
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    if(track.scrollLeft >= maxScroll - 10) scrollDir = -1;
+    if(track.scrollLeft <= 10) scrollDir = 1;
+    track.scrollBy({ left: scrollDir * 1, behavior: 'auto' });
+  }, 30);
+}
+function stopAutoScroll(){ clearInterval(autoScrollInterval); }
+track.addEventListener('mouseenter', stopAutoScroll);
+track.addEventListener('mouseleave', startAutoScroll);
+track.addEventListener('touchstart', stopAutoScroll, {passive:true});
+track.addEventListener('touchend', startAutoScroll);
+startAutoScroll();
+
+// SMOOTH ACTIVE NAV HIGHLIGHT
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a:not(.nav-cta)');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(section => {
+    const sectionTop = section.offsetTop - 120;
+    if(window.scrollY >= sectionTop) current = section.getAttribute('id');
+  });
+  navLinks.forEach(link => {
+    link.style.color = '';
+    if(link.getAttribute('href') === '#' + current) link.style.color = 'var(--primary)';
+  });
+});
+
+// COUNTER ANIMATION FOR HERO STATS
+function animateCounters(){
+  const stats = document.querySelectorAll('.hero-stat h3');
+  stats.forEach(stat => {
+    const text = stat.textContent;
+    const num = parseInt(text);
+    const suffix = text.replace(/[0-9]/g, '');
+    let current = 0;
+    const increment = num / 60;
+    const timer = setInterval(() => {
+      current += increment;
+      if(current >= num){
+        current = num;
+        clearInterval(timer);
+      }
+      stat.textContent = Math.floor(current) + suffix;
+    }, 25);
+  });
+}
+const heroObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      animateCounters();
+      heroObserver.disconnect();
+    }
+  });
+}, {threshold: 0.5});
+const heroStats = document.querySelector('.hero-stats');
+if(heroStats) heroObserver.observe(heroStats);
+
+// PARALLAX BLOBS ON MOUSE MOVE (DESKTOP ONLY)
+if(window.innerWidth > 768){
+  document.addEventListener('mousemove', (e) => {
+    const x = (e.clientX / window.innerWidth - 0.5) * 2;
+    const y = (e.clientY / window.innerHeight - 0.5) * 2;
+    document.querySelectorAll('.blob').forEach((blob, i) => {
+      const speed = (i + 1) * 15;
+      blob.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+    });
+  });
+}
+</script>
+</body>
+</html>
